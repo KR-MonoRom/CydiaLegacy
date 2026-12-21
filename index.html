@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeonRGB Cydia & .deb Hub</title>
+  <style>
+    body { margin: 0; padding: 16px; font-family: -apple-system, Helvetica, sans-serif; background: #09090d; color: #fff; }
+    .box { max-width: 460px; margin: 0 auto; }
+    h2 { text-align: center; color: #00f5d4; letter-spacing: 1px; margin-bottom: 14px; }
+    .tapbar { display: table; width: 100%; background: #14141f; border: 1px solid #2a2a40; border-radius: 10px; margin-bottom: 18px; overflow: hidden; }
+    .tap { display: table-cell; width: 50%; text-align: center; padding: 11px; font-weight: bold; font-size: 14px; color: #888; cursor: pointer; }
+    .tap.on { background: #1f1f33; color: #00f5d4; border-bottom: 2px solid #ff007f; }
+    .card { background: #12121a; border: 1px solid #00f5d4; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .dl-btn { float: right; background: #ff007f; color: #fff; text-decoration: none; padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: bold; }
+    .cydia-btn { display: block; text-align: center; background: #00f5d4; color: #000; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: bold; margin-top: 10px; }
+    .meta { font-size: 12px; color: #aaa; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>⚡ LEGACY CYDIA REPO</h2>
+    <div class="tapbar">
+      <div id="tabA" class="tap on" onclick="setTab('A')">CYDIA REPO</div>
+      <div id="tabB" class="tap" onclick="setTab('B')">.DEB FILES</div>
+    </div>
+    <div id="secA">
+      <div class="card">
+        <div><strong>iOS 6 – 12 Legacy Source</strong></div>
+        <div class="meta">http://github.io</div>
+        <a class="cydia-btn" href="cydia://url/https://saurik.com">+ Add Repo to Cydia</a>
+      </div>
+    </div>
+    <div id="secB" style="display:none;">
+      <div class="card">
+        <a class="dl-btn" href="debs/NeonRGBIcons.deb">Download .deb</a>
+        <div><strong>NeonRGBIcons</strong></div>
+        <div class="meta">v1.0 • iOS 6–12 • gzip .deb</div>
+      </div>
+      <div class="card">
+        <a class="dl-btn" href="debs/RadialRingLegacy.deb">Download .deb</a>
+        <div><strong>RadialRingLegacy</strong></div>
+        <div class="meta">v1.0 • iOS 6–12 • gzip .deb</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function setTab(t) {
+      document.getElementById('secA').style.display = (t === 'A') ? 'block' : 'none';
+      document.getElementById('secB').style.display = (t === 'B') ? 'block' : 'none';
+      document.getElementById('tabA').className = (t === 'A') ? 'tap on' : 'tap';
+      document.getElementById('tabB').className = (t === 'B') ? 'tap on' : 'tap';
+    }
+  </script>
+</body>
+</html>
