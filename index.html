@@ -2,190 +2,63 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>KR-MonoRom CydiaLegacy Repo</title>
   <link rel="apple-touch-icon" href="CydiaIcon.png">
   <link rel="icon" type="image/png" href="CydiaIcon.png">
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 20px 16px;
-      min-height: 100vh;
-      font-family: -apple-system, Helvetica, Arial, sans-serif;
-      background-color: #070b12;
-      background-image:
-        radial-gradient(circle at 22% 28%, rgba(86, 178, 255, 0.26) 0%, transparent 20%),
-        radial-gradient(circle at 75% 38%, rgba(255, 179, 102, 0.22) 0%, transparent 22%),
-        radial-gradient(circle at 35% 70%, rgba(110, 215, 255, 0.20) 0%, transparent 24%),
-        radial-gradient(circle at 68% 80%, rgba(255, 130, 85, 0.18) 0%, transparent 25%),
-        linear-gradient(180deg, #060911 0%, #0f1826 55%, #070b12 100%);
-      color: #fff;
-      overflow-x: hidden;
-    }
-    #rain-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 99;
-    }
-    .box {
-      max-width: 460px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 2;
-    }
-    .header-wrap {
-      text-align: center;
-      margin: 6px 0 18px;
-    }
-    .repo-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 15px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow: 0 6px 20px rgba(0, 180, 255, 0.35);
-      margin-bottom: 8px;
-      background: rgba(18, 28, 44, 0.7);
-    }
-    h2 {
-      color: #f0f7ff;
-      letter-spacing: 1px;
-      margin: 0;
-      font-size: 20px;
-      text-shadow: 0 2px 14px rgba(100, 190, 255, 0.45);
-    }
-    .tapbar {
-      display: table;
-      width: 100%;
-      background: rgba(18, 28, 44, 0.62);
-      -webkit-backdrop-filter: blur(16px);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 12px;
-      margin-bottom: 18px;
-      overflow: hidden;
-    }
-    .tap {
-      display: table-cell;
-      width: 33.33%;
-      text-align: center;
-      padding: 12px 4px;
-      font-weight: bold;
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.58);
-      cursor: pointer;
-    }
-    .tap.on {
-      background: rgba(255, 255, 255, 0.14);
-      color: #7cd4ff;
-      border-bottom: 2px solid #7cd4ff;
-    }
-    .card {
-      background: rgba(18, 28, 44, 0.56);
-      -webkit-backdrop-filter: blur(18px);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-top: 1px solid rgba(255, 255, 255, 0.36);
-      border-radius: 16px;
-      padding: 18px 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52);
-      overflow: hidden;
-    }
-    .cydia-btn {
-      display: block;
-      text-align: center;
-      background: linear-gradient(135deg, #4fc3f7, #0288d1);
-      color: #fff;
-      text-decoration: none;
-      padding: 12px;
-      border-radius: 10px;
-      font-weight: bold;
-      margin-top: 14px;
-      box-shadow: 0 4px 15px rgba(2, 136, 209, 0.42);
-    }
-    .copy-btn {
-      display: block;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.1);
-      color: #e3f2fd;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      text-decoration: none;
-      padding: 10px;
-      border-radius: 10px;
-      font-weight: bold;
-      margin-top: 9px;
-      font-size: 13px;
-    }
-    .dl-btn {
-      float: right;
-      background: linear-gradient(135deg, #29b6f6, #0277bd);
-      color: #fff;
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: bold;
-    }
-    .ipa-btn {
-      float: right;
-      background: linear-gradient(135deg, #00e5a8, #009973);
-      color: #031f18;
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: bold;
-    }
-    .meta {
-      font-size: 12px;
-      color: rgba(225, 240, 255, 0.72);
-      margin-top: 5px;
-      word-break: break-all;
-    }
-    .empty {
-      text-align: center;
-      color: rgba(225, 240, 255, 0.65);
-      font-size: 13px;
-      padding: 20px;
-    }
+*{-webkit-box-sizing:border-box;box-sizing:border-box}
+body{margin:0;font-family:-apple-system,Helvetica,Arial,sans-serif;color:#eef1ff;background:#0d1231;padding-bottom:70px;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+.sky{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;background-image:-webkit-radial-gradient(82% 12%,circle,#fdf6d8 0,#fdf6d8 17px,rgba(253,246,216,.2) 19px,rgba(253,246,216,0) 46px),-webkit-radial-gradient(32% 78%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(71% 19%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(49% 80%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(62% 83%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(76% 11%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(79% 4%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(62% 36%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(72% 32%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(26% 63%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(71% 73%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(62% 53%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(83% 22%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(31% 84%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(21% 69%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(51% 4%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(87% 11%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(22% 78%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(7% 41%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(5% 37%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(62% 79%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(94% 52%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(93% 57%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(52% 76%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(58% 20%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(48% 15%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(6% 20%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(65% 30%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-radial-gradient(35% 89%,circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),-webkit-linear-gradient(top,#060a1f 0%,#17204a 60%,#3a2f63 100%);background-image:radial-gradient(circle at 82% 12%,#fdf6d8 0,#fdf6d8 17px,rgba(253,246,216,.2) 19px,rgba(253,246,216,0) 46px),radial-gradient(circle at 32% 78%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 71% 19%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 49% 80%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 62% 83%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 76% 11%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 79% 4%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 62% 36%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 72% 32%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 26% 63%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 71% 73%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 62% 53%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 83% 22%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 31% 84%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 21% 69%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 51% 4%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 87% 11%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 22% 78%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 7% 41%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 5% 37%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 62% 79%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 94% 52%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 93% 57%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 52% 76%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 58% 20%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 48% 15%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 6% 20%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 65% 30%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),radial-gradient(circle at 35% 89%,rgba(255,255,255,.7) 0,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 2px),linear-gradient(to bottom,#060a1f 0%,#17204a 60%,#3a2f63 100%)}
+.nav{background-color:#222c50;background-image:-webkit-linear-gradient(top,#39446a 0%,#222c50 50%,#19213f 50%,#141b35 100%);background-image:linear-gradient(to bottom,#39446a 0%,#222c50 50%,#19213f 50%,#141b35 100%);text-align:center;font-weight:bold;font-size:19px;line-height:44px;text-shadow:0 -1px 0 #000;border-bottom:1px solid #000}
+.box{max-width:460px;margin:0 auto;padding:0 10px}
+h3{margin:18px 10px 8px;font-size:15px;color:#c9d2f5}
+.group,.empty{background:rgba(20,27,56,.92);border:1px solid #4a568a;border-radius:10px}
+.empty{padding:20px;text-align:center;font-size:13px;color:#9aa5cf}
+.group .empty{border:0;background:none}
+.card{position:relative;min-height:62px;padding:12px 82px 10px 62px;border-top:1px solid #333d68}
+.card:first-child{border-top:0}
+.card:before{content:"";position:absolute;left:10px;top:10px;width:42px;height:42px;border-radius:9px;background-color:#8a5528;background-image:-webkit-linear-gradient(top,#d9a066 0%,#8a5528 55%,#754520 100%);background-image:linear-gradient(to bottom,#d9a066 0%,#8a5528 55%,#754520 100%);}
+.ipa:before{background-color:#2f7fd8;background-image:-webkit-linear-gradient(top,#7cc4ff 0%,#2f7fd8 50%,#1b63bd 100%);background-image:linear-gradient(to bottom,#7cc4ff 0%,#2f7fd8 50%,#1b63bd 100%);}
+.meta{font-size:12px;color:#9aa5cf;margin-top:3px;word-break:break-all}
+.card strong{word-wrap:break-word}
+.dl-btn,.ipa-btn{position:absolute;right:10px;top:16px;padding:7px 14px;border:1px solid #2456a6;border-radius:5px;background-color:#3f78d4;background-image:-webkit-linear-gradient(top,#7aa6ea 0%,#3f78d4 50%,#2c66c4 100%);background-image:linear-gradient(to bottom,#7aa6ea 0%,#3f78d4 50%,#2c66c4 100%);color:#fff;text-decoration:none;font-size:12px;font-weight:bold}
+.cydia-btn,.copy-btn{display:block;margin-top:12px;line-height:44px;border-radius:10px;text-align:center;font-weight:bold;font-size:17px;color:#fff;text-decoration:none;border:1px solid #4b3fa8;background-color:#6552d0;background-image:-webkit-linear-gradient(top,#a99cf5 0%,#7564dc 50%,#604ecb 50%,#5443b8 100%);background-image:linear-gradient(to bottom,#a99cf5 0%,#7564dc 50%,#604ecb 50%,#5443b8 100%);}
+.copy-btn{border-color:#56639a;background-color:#2b355a;background-image:-webkit-linear-gradient(top,#3b466f 0%,#2b355a 50%,#232c4d 50%,#283256 100%);background-image:linear-gradient(to bottom,#3b466f 0%,#2b355a 50%,#232c4d 50%,#283256 100%);}
+.tapbar{position:fixed;left:0;right:0;bottom:0;display:table;table-layout:fixed;width:100%;background:#0a0d1c;border-top:1px solid #333d68;padding-bottom:env(safe-area-inset-bottom,0px)}
+.tap{display:table-cell;text-align:center;line-height:52px;font-size:13px;font-weight:bold;color:#8089ad;cursor:pointer}
+.tap.on{color:#fff;background:#2b355a}
   </style>
 </head>
 <body>
-  <canvas id="rain-canvas"></canvas>
-
+  <div class="sky"></div>
+  <div class="nav">KR-MonoRom</div>
   <div class="box">
-    <div class="header-wrap">
-      <img class="repo-icon" src="CydiaIcon.png" alt="Repo Icon" onerror="this.style.display='none'">
-      <h2>⚡ LEGACY CYDIA REPO</h2>
-    </div>
-
-    <div class="tapbar">
-      <div id="tabA" class="tap on" onclick="setTab('A')">CYDIA REPO</div>
-      <div id="tabB" class="tap" onclick="setTab('B')">.DEB FILES</div>
-      <div id="tabC" class="tap" onclick="setTab('C')">.IPA FILES</div>
-    </div>
-
     <div id="secA">
-      <div class="card">
-        <div style="font-size:17px;"><strong>KR-MonoRom iOS 6–12 Source</strong></div>
+      <h3>Legacy source for iOS 6–12</h3>
+      <div class="group"><div class="card">
+        <strong>KR-MonoRom</strong>
         <div class="meta">http://kr-monorom.github.io/CydiaLegacy/</div>
-        <a class="cydia-btn" href="cydia://url/https://cydia.saurik.com/api/share#?source=http://kr-monorom.github.io/CydiaLegacy/">+ Add Repo to Cydia</a>
-        <a class="copy-btn" href="javascript:void(0)" onclick="copyRepo()">Copy Repo URL</a>
-      </div>
+      </div></div>
+      <a class="cydia-btn" href="cydia://url/https://cydia.saurik.com/api/share#?source=http://kr-monorom.github.io/CydiaLegacy/">Add to Cydia</a>
+      <a class="copy-btn" href="javascript:void(0)" onclick="copyRepo()">Copy repo URL</a>
     </div>
 
     <div id="secB" style="display:none;">
+      <h3>Packages</h3>
       <div id="deb-list" class="empty">Loading packages...</div>
     </div>
 
     <div id="secC" style="display:none;">
+      <h3>Apps</h3>
       <div id="ipa-list" class="empty">Loading .ipa files...</div>
     </div>
+  </div>
+
+  <div class="tapbar">
+    <div id="tabA" class="tap on" onclick="setTab('A')">Source</div>
+    <div id="tabB" class="tap" onclick="setTab('B')">Debs</div>
+    <div id="tabC" class="tap" onclick="setTab('C')">IPAs</div>
   </div>
 
   <script>
@@ -238,13 +111,13 @@
                 var cleanFile = file.replace(/^\.\//, '');
                 var title = name || pkg || cleanFile.split('/').pop();
                 html += '<div class="card">' +
-                        '<a class="dl-btn" href="' + cleanFile + '">Download .deb</a>' +
+                        '<a class="dl-btn" href="' + cleanFile + '">Get</a>' +
                         '<div><strong>' + title + '</strong></div>' +
                         '<div class="meta">v' + (ver || '1.0') + ' • ' + (arch || 'iphoneos-arm') + '</div>' +
                         '</div>';
               }
             }
-            box.className = '';
+            box.className = 'group';
             box.innerHTML = html || '<div class="empty">No .deb entries found in Packages.</div>';
           } else {
             box.innerHTML = 'HTTP ' + xhr.status + ': Could not load Packages.';
@@ -268,14 +141,14 @@
                 var item = items[i];
                 if (item.name) {
                   var mb = item.size ? (item.size / (1024 * 1024)).toFixed(2) + ' MB' : 'IPA Package';
-                  html += '<div class="card">' +
-                          '<a class="ipa-btn" href="ipa/' + encodeURIComponent(item.name) + '">Download .ipa</a>' +
+                  html += '<div class="card ipa">' +
+                          '<a class="ipa-btn" href="ipa/' + encodeURIComponent(item.name) + '">Get</a>' +
                           '<div><strong>' + item.name.replace(/\.ipa$/i, '') + '</strong></div>' +
                           '<div class="meta">' + item.name + ' • ' + mb + '</div>' +
                           '</div>';
                 }
               }
-              box.className = '';
+              box.className = 'group';
               box.innerHTML = html || '<div class="empty">No .ipa files found in /ipa folder.</div>';
             } catch (e) {
               box.innerHTML = 'Error reading ipa.json.';
@@ -290,247 +163,6 @@
 
     loadDebs();
     loadIpas();
-
-    // 3D Glass Raindrop Overlay + Tap/Swipe-to-Wipe Touch Effect (auto-skips iOS < 11)
-    (function() {
-      var ua = navigator.userAgent || '';
-      var iosMatch = ua.match(/OS (\d+)_/);
-      if (iosMatch && parseInt(iosMatch[1], 10) < 11) return;
-      if (!window.requestAnimationFrame) return;
-
-      var canvas = document.getElementById('rain-canvas');
-      var ctx = canvas.getContext('2d');
-      var w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var drops = [], trails = [], mist = [], wipeRings = [];
-
-      function resize() {
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        initMist();
-      }
-
-      function initMist() {
-        mist = [];
-        var count = Math.floor((w * h) / 9000);
-        for (var i = 0; i < count; i++) {
-          mist.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: 0.7 + Math.random() * 1.4,
-            alpha: 0.14
-          });
-        }
-      }
-
-      function spawnDrop(randomY) {
-        var r = 2.2 + Math.random() * 4.2;
-        return {
-          x: Math.random() * w,
-          y: randomY ? Math.random() * h : -15,
-          r: r,
-          vy: 0,
-          slipTimer: Math.random() * 120,
-          sliding: false,
-          wobble: Math.random() * Math.PI * 2,
-          trailTick: 0
-        };
-      }
-
-      function wipeAt(px, py, radius) {
-        wipeRings.push({ x: px, y: py, r: 8, maxR: radius, alpha: 0.35 });
-
-        for (var m = 0; m < mist.length; m++) {
-          var dxm = mist[m].x - px;
-          var dym = mist[m].y - py;
-          if (dxm * dxm + dym * dym < radius * radius) {
-            mist[m].alpha = 0;
-          }
-        }
-
-        for (var t = trails.length - 1; t >= 0; t--) {
-          var dxt = trails[t].x - px;
-          var dyt = trails[t].y - py;
-          if (dxt * dxt + dyt * dyt < radius * radius) {
-            trails.splice(t, 1);
-          }
-        }
-
-        for (var i = 0; i < drops.length; i++) {
-          var d = drops[i];
-          var dx = d.x - px;
-          var dy = d.y - py;
-          var dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < radius) {
-            drops[i] = spawnDrop(false);
-          } else if (dist < radius * 1.35) {
-            var angle = Math.atan2(dy, dx);
-            d.x += Math.cos(angle) * 6;
-            d.y += Math.sin(angle) * 6;
-            d.sliding = true;
-            d.vy += 1.2;
-          }
-        }
-      }
-
-      window.addEventListener('touchstart', function(e) {
-        for (var i = 0; i < e.touches.length; i++) {
-          wipeAt(e.touches[i].clientX, e.touches[i].clientY, 58);
-        }
-      }, { passive: true });
-
-      window.addEventListener('touchmove', function(e) {
-        for (var i = 0; i < e.touches.length; i++) {
-          wipeAt(e.touches[i].clientX, e.touches[i].clientY, 46);
-        }
-      }, { passive: true });
-
-      window.addEventListener('mousedown', function(e) {
-        wipeAt(e.clientX, e.clientY, 58);
-      });
-
-      var isMouseDown = false;
-      window.addEventListener('mousedown', function() { isMouseDown = true; });
-      window.addEventListener('mouseup', function() { isMouseDown = false; });
-      window.addEventListener('mousemove', function(e) {
-        if (isMouseDown) wipeAt(e.clientX, e.clientY, 46);
-      });
-
-      resize();
-      window.addEventListener('resize', resize);
-
-      var maxDrops = Math.min(48, Math.floor((w * h) / 14000) + 18);
-      for (var i = 0; i < maxDrops; i++) drops.push(spawnDrop(true));
-
-      function drawDroplet(x, y, r, stretch, alpha) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.scale(1, stretch);
-        ctx.globalAlpha = alpha;
-
-        ctx.beginPath();
-        ctx.arc(1.2, 2.0, r * 1.04, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(0, 4, 12, 0.42)';
-        ctx.fill();
-
-        var bodyGrad = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.1, 0, 0, r);
-        bodyGrad.addColorStop(0, 'rgba(210, 238, 255, 0.08)');
-        bodyGrad.addColorStop(0.72, 'rgba(130, 195, 255, 0.12)');
-        bodyGrad.addColorStop(1, 'rgba(220, 245, 255, 0.36)');
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.fillStyle = bodyGrad;
-        ctx.fill();
-
-        var caustic = ctx.createRadialGradient(0, r * 0.55, 0.2, 0, r * 0.55, r * 0.65);
-        caustic.addColorStop(0, 'rgba(155, 225, 255, 0.55)');
-        caustic.addColorStop(1, 'rgba(155, 225, 255, 0)');
-        ctx.beginPath();
-        ctx.arc(0, r * 0.45, r * 0.58, 0, Math.PI * 2);
-        ctx.fillStyle = caustic;
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(-r * 0.34, -r * 0.34, Math.max(0.8, r * 0.24), 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-        ctx.fill();
-
-        ctx.restore();
-      }
-
-      function tick() {
-        ctx.clearRect(0, 0, w, h);
-
-        for (var rIdx = wipeRings.length - 1; rIdx >= 0; rIdx--) {
-          var wr = wipeRings[rIdx];
-          wr.r += (wr.maxR - wr.r) * 0.18;
-          wr.alpha -= 0.022;
-          if (wr.alpha <= 0) {
-            wipeRings.splice(rIdx, 1);
-            continue;
-          }
-          ctx.beginPath();
-          ctx.arc(wr.x, wr.y, wr.r, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(160, 225, 255, ' + wr.alpha.toFixed(3) + ')';
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-        }
-
-        for (var m = 0; m < mist.length; m++) {
-          var pt = mist[m];
-          if (pt.alpha < 0.14) pt.alpha = Math.min(0.14, pt.alpha + 0.0004);
-          if (pt.alpha > 0.005) {
-            ctx.beginPath();
-            ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(205, 235, 255, ' + pt.alpha.toFixed(3) + ')';
-            ctx.fill();
-          }
-        }
-
-        for (var t = trails.length - 1; t >= 0; t--) {
-          var tr = trails[t];
-          tr.alpha -= 0.008;
-          if (tr.alpha <= 0) {
-            trails.splice(t, 1);
-            continue;
-          }
-          drawDroplet(tr.x, tr.y, tr.r, 1.0, tr.alpha);
-        }
-
-        for (var i = 0; i < drops.length; i++) {
-          var d = drops[i];
-
-          d.slipTimer--;
-          if (d.slipTimer <= 0) {
-            d.sliding = !d.sliding;
-            d.slipTimer = d.sliding ? (25 + Math.random() * 55) : (40 + Math.random() * 110);
-          }
-
-          if (d.sliding || d.r > 5.0) {
-            var targetVy = (d.r * 0.32) + 0.4;
-            d.vy += (targetVy - d.vy) * 0.08;
-            d.wobble += 0.14;
-            d.x += Math.sin(d.wobble) * 0.18;
-            d.y += d.vy;
-
-            d.trailTick++;
-            if (d.trailTick % 6 === 0 && d.r > 2.6) {
-              trails.push({ x: d.x, y: d.y - d.r * 0.8, r: d.r * 0.32, alpha: 0.45 });
-              d.r = Math.max(2.0, d.r - 0.015);
-            }
-          } else {
-            d.vy *= 0.82;
-            d.y += d.vy;
-          }
-
-          for (var j = i + 1; j < drops.length; j++) {
-            var d2 = drops[j];
-            var dx = d.x - d2.x;
-            var dy = d.y - d2.y;
-            var dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < (d.r + d2.r) * 0.85) {
-              d.r = Math.min(7.5, Math.sqrt(d.r * d.r + d2.r * d2.r));
-              d.sliding = true;
-              d.slipTimer = 60;
-              drops[j] = spawnDrop(false);
-            }
-          }
-
-          if (d.y - d.r > h + 15) {
-            drops[i] = spawnDrop(false);
-          }
-
-          var stretch = 1 + Math.min(0.45, d.vy * 0.16);
-          drawDroplet(d.x, d.y, d.r, stretch, 0.92);
-        }
-
-        requestAnimationFrame(tick);
-      }
-
-      tick();
-    })();
   </script>
 </body>
 </html>
