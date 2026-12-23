@@ -1,3 +1,49 @@
+Package: com.a3tweaks.flipswitch
+Version: 1.0.16
+Architecture: iphoneos-arm
+Maintainer: rpetrich & a3tweaks <rpetrich+flipswitch@gmail.com>
+Installed-Size: 2408
+Depends: mobilesubstrate (>= 0.9.5001), com.rpetrich.rocketbootstrap (>= 1.0.9) | firmware (<< 7.0)
+Conflicts: com.rpetrich.donotdisturbtoggle (<= 1.0-1), com.jerryen.rotationlockflipswitch, com.jakeashacks.realcc (<< 1.0.2)
+Replaces: com.jerryen.rotationlockflipswitch, tw.garynil.ccfixer93, tw.hiraku.nightshift, com.jakeashacks.realcc (<< 1.0.2)
+Provides: com.jerryen.rotationlockflipswitch, tw.garynil.ccfixer93, tw.hiraku.nightshift
+Filename: ./debs/com.a3tweaks.flipswitch_1.0.16_iphoneos-arm.deb
+Size: 481374
+MD5sum: 158d4d4b01198316ecf96f8ba9b8550a
+SHA1: b382b3a3cfdd022f79f644fe98764de7b349bee1
+SHA256: 1cd179b93b576dcc4933966102eda66b8c552935520f39cdc25953b93774463d
+Section: System
+Homepage: https://rpetrich.com/cydia/flipswitch/
+Description: Centralized toggle system for iOS
+Tag: purpose::extension, role::developer
+Author: rpetrich <rpetrich+flipswitch@gmail.com>
+Depiction: https://rpetrich.com/cydia/flipswitch/
+Dev: flipswitch
+Icon: file:///Applications/Preferences.app/icon-table.png
+Name: Flipswitch
+
+Package: com.chpwn.weeloader
+Version: 1.4-4
+Architecture: iphoneos-arm
+Maintainer: BigBoss <bigboss@thebigboss.org>
+Installed-Size: 99
+Pre-Depends: firmware (>= 5.0)
+Depends: mobilesubstrate
+Filename: ./debs/com.chpwn.weeloader_1.4-4_iphoneos-arm.deb
+Size: 19960
+MD5sum: 63804930978c933bacf237b45b4115f3
+SHA1: 14a425d90fed6b3e86b6dbd8651cd06cdf1da7d2
+SHA256: bc185c17388cf5756aa35d451bcd65f047cfe324f749683ee64bf2e8c7bdd1d6
+Section: Development
+Homepage: http://moreinfo.thebigboss.org/moreinfo/depiction.php?file=weeloaderDp
+Description: Weeeeeeeeeee! Load Wee apps safely.
+Tag: role::developer, purpose::extension, ios7support::1, ios8support::1
+Author: joedj <weeloader@joedj.net>
+Depiction: http://moreinfo.thebigboss.org/moreinfo/depiction.php?file=weeloaderDp
+Dev: joejordan
+Name: WeeLoader
+Sponsor: thebigboss.org <http://thebigboss.org>
+
 Package: com.hk.zlxdike.GestureX
 Version: 1.0.4
 Architecture: iphoneos-arm
@@ -13,6 +59,40 @@ Priority: optional
 Description: GestureX For iOS12。用过的最适合国人的仿X手势插件，适用于iOS12的非刘海设备。
 Author: zlxdike
 Name: GestureX 手势
+
+Package: com.modmyi.serioussbsettingshd
+Version: 1.4-1
+Architecture: iphoneos-arm
+Maintainer: BigBoss <bigboss@thebigboss.org>
+Installed-Size: 2694
+Depends: sbsettings
+Filename: ./debs/com.modmyi.serioussbsettingshd_1.4-1_iphoneos-arm.deb
+Size: 2474340
+MD5sum: e51be34fba0ec3fe6612973b8db4b8e8
+SHA1: d7a5f37038ea0d51bf48e0b340a9ed11196569c9
+SHA256: 593db96d4ffce1b85069fcde9753dedf90e541600d4c238ef28f1cafe9c8088b
+Section: Themes (SBSettings)
+Description: Retina / HD SBSettings theme for SBSettings
+Author: Max Rudberg <max@maxthemes.com>
+Depiction: http://moreinfo.thebigboss.org/moreinfo/depiction.php?file=serioussbsettingshdData
+Dev: maxrudberg
+Name: Serious SBSettings HD
+
+Package: com.monorom.radialring
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: MonoRom
+Installed-Size: 108
+Depends: mobilesubstrate | substitute | ellekit, firmware (>= 6.0), firmware (<= 17.0)
+Filename: ./debs/com.monorom.radialring_1.0.0_iphoneos-arm64.deb
+Size: 16580
+MD5sum: 513c0059beb0c4775a3890eab5f08858
+SHA1: af65668315551648f47c12f865221f4539d7746f
+SHA256: 0c93a61e94b127412e73e779d17c5a7c697728ce247ba0a84db4a52330486f61
+Section: MonoRom
+Description: for iOS 6.1.3 to 17.0.
+Author: Rom
+Name: RadialRingLegacy
 
 Package: com.monorom.radialring
 Version: 1.0.0
@@ -30,19 +110,151 @@ Description: for iOS 6.1.3 to 17.0.
 Author: Rom
 Name: RadialRingLegacy
 
-Package: com.monorom.radialring
-Version: 1.0.0
-Architecture: iphoneos-arm64
-Maintainer: MonoRom
-Installed-Size: 108
-Depends: mobilesubstrate | substitute | ellekit, firmware (>= 6.0), firmware (<= 17.0)
-Filename: ./debs/com.monorom.radialring_1.0.0_iphoneos-arm64.deb
-Size: 16580
-MD5sum: 513c0059beb0c4775a3890eab5f08858
-SHA1: af65668315551648f47c12f865221f4539d7746f
-SHA256: 0c93a61e94b127412e73e779d17c5a7c697728ce247ba0a84db4a52330486f61
-Section: MonoRom
-Description: for iOS 6.1.3 to 17.0.
-Author: Rom
-Name: RadialRingLegacy
+Package: com.phoenix.sbsflashtoggle
+Version: 1.0
+Architecture: iphoneos-arm
+Maintainer: BigBoss <bigboss@thebigboss.org>
+Installed-Size: 88
+Depends: springflash, sbsettings, gsc.camera-flash
+Filename: ./debs/com.phoenix.sbsflashtoggle_1.0_iphoneos-arm.deb
+Size: 43164
+MD5sum: c07c04117d0d39ea94a4b3421f77fd38
+SHA1: 6306f8d3ec0cf43c71fd76a5d014a70ec6981942
+SHA256: ff1399f70dac34d14fd6a8bc7300e804b3fac29da53b60b49911ced916b2025f
+Section: SBSettings Addons
+Homepage: http://phoenix-dev.com/
+Description: SBSettings based LED flashlight for iPhone 4.
+Tag: purpose::extension
+Author: phoenix3200 <phoenix3200.dev@gmail.com>
+Depiction: http://moreinfo.thebigboss.org/moreinfo/depiction.php?file=sbsflashtoggleDp
+Dev: phoenix
+Name: Springflash SBSettings Toggle
+
+Package: com.rpetrich.rocketbootstrap
+Version: 1.0.10~beta1
+Architecture: iphoneos-arm
+Maintainer: BigBoss <bigboss@thebigboss.org>
+Installed-Size: 596
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 3.0)
+Filename: ./debs/com.rpetrich.rocketbootstrap_1.0.10~beta1_iphoneos-arm.deb
+Size: 69446
+MD5sum: 01694b698ff8f339409dd56f487bd0d4
+SHA1: a74f5f9674bab9a83815859fdcfbaeff451e313b
+SHA256: afb5f4aea3ab18b59dc0041bf5788deba53dd7a927b4632eac724ea3a4c81531
+Section: Tweaks
+Homepage: https://www.rpetrich.com/cydia/rocketbootstrap/beta/
+Description: Support library allowing tweaks to communicate with sandboxed processes
+Tag: purpose::extension, role::developer
+Author: Ryan Petrich <rpetrich+rocketbootstrap@gmail.com>
+Depiction: https://www.rpetrich.com/cydia/rocketbootstrap/beta/
+Dev: rpetrich
+Name: RocketBootstrap
+Sponsor: thebigboss.org <http://thebigboss.org>
+
+Package: com.sbsdefaulthdtheme
+Version: 1.2
+Architecture: iphoneos-arm
+Maintainer: BigBoss <bigboss@thebigboss.org>
+Installed-Size: 2694
+Depends: sbsettings
+Filename: ./debs/com.sbsdefaulthdtheme_1.2_iphoneos-arm.deb
+Size: 322190
+MD5sum: ff59c406cc7540799f3d3cca2c379fc3
+SHA1: 042d340cb10ea90f31ef3bbf696abc77e7486863
+SHA256: 76f700e5e329d41e42b7941052ec825f66f63e08b06ce3104abdc53718910d12
+Section: Themes (SBSettings)
+Description: Retina / HD SBSettings default theme for SBSettings
+Author: Jonas Gessner <support@j-gessner.de>
+Depiction: http://moreinfo.thebigboss.org/moreinfo/depiction.php?file=sbsdefaulthdthemeData
+Dev: maxner
+Name: Default HD SBSettings
+
+Package: libactivator
+Version: 1.9.13
+Architecture: iphoneos-arm
+Maintainer: Ryan Petrich <rpetrich+activator@gmail.com>
+Installed-Size: 5060
+Depends: mobilesubstrate (>= 0.9.5101), preferenceloader (>= 2.2.2), com.a3tweaks.flipswitch (>= 1.0.16~rc3), com.rpetrich.rocketbootstrap (>= 1.0.9)
+Conflicts: com.booleanmagic.overboard (<= 1.1), com.ashman.lockinfo (<= 2.0.0-6), sbsettings (<= 3.0.6), com.fuyuchi.missionboardpro (<= 1.3), com.kindadev.nobetaalert, libhide (<< 2.4.1), com.fortysixandtwo.activ8rfix, net.tateu.actisearch, com.jakeashacks.activator, com.udevs.activatorhomebuttoncrashfix, eu.rio-doro.actithemefix
+Replaces: com.booleanmagic.overboard (<= 1.1), com.ashman.lockinfo (<= 2.0.0-6), com.fuyuchi.missionboardpro (<= 1.3), com.kindadev.nobetaalert, com.fortysixandtwo.activ8rfix, net.tateu.actisearch, com.jakeashacks.activator, com.udevs.activatorhomebuttoncrashfix, eu.rio-doro.actithemefix
+Filename: ./debs/libactivator_1.9.13_iphoneos-arm.deb
+Size: 1511396
+MD5sum: 483080b763f2313c1c0004c29a513511
+SHA1: a63b0f0845170931173e7ae71604c3a04ad3dba9
+SHA256: 475d9dd0d6d579b3a791ac59af8df8735f6d5a923ed81f3efd8b6c743e22bbac
+Section: System
+Homepage: https://rpetrich.com/cydia/activator/
+Description: Centralized gestures, button and shortcut management for iOS
+Author: Ryan Petrich <rpetrich+activator@gmail.com>
+Depiction: https://rpetrich.com/cydia/activator/
+Dev: rpetrich
+Icon: file:///Applications/Activator.app/Icon-Small-modern@2x.png
+Name: Activator
+Sponsor: thebigboss.org <http://thebigboss.org>
+
+Package: libhide
+Version: 2.4.1-1
+Architecture: iphoneos-arm
+Maintainer: BigBoss <bigboss@thebigboss.org>
+Installed-Size: 232
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: ./debs/libhide_2.4.1-1_iphoneos-arm.deb
+Size: 47138
+MD5sum: 04dc6274c1a8b95ec823f5b10be6d7bb
+SHA1: 114563eb26d8c78bbc862020f7837b8c613215c0
+SHA256: fc212f7e839a7504830f15f0d2435e95ea6d569a5f21f2e259dceb7e5ef3ed4c
+Section: Development
+Description: Library to hide icons.
+Tag: role::developer, purpose::library
+Author: BigBoss <bigboss@thebigboss.org>
+Depiction: http://moreinfo.thebigboss.org/moreinfo/depiction.php?file=libhideDp
+Dev: bigboss
+Http: //moreinfo.thebigboss.org/moreinfo/depiction.php?file=libhideDp
+Name: libhide
+Sponsor: thebigboss.org <http://thebigboss.org>
+
+Package: sbsettings
+Version: 6.0.5-1
+Architecture: iphoneos-arm
+Maintainer: BigBoss <bigboss@thebigboss.org>
+Installed-Size: 1953
+Depends: libhide (>= 2.0.6-4), mobilesubstrate, sbsettingstoggles (>= 3.0.5), shell-cmds, firmware (<< 4.0) | libactivator (>= 1.3.2), firmware (<< 5.0) | com.chpwn.weeloader
+Conflicts: com.ripdev.hood, hk.org.iphone.respring, net.ispazio.swapmode
+Replaces: com.ripdev.hood, hk.org.iphone.respring
+Filename: ./debs/sbsettings_6.0.5-1_iphoneos-arm.deb
+Size: 2147962
+MD5sum: 98b9fb93baa6cfa095a2fd5dc3b3cee0
+SHA1: 610f1aa81ca0516295ecea07cc3cb55a21685c80
+SHA256: 6900cb3988ce7c873a2eee2a56b816a36ab4531c4efdd96dd6dc048556ccf77c
+Section: System
+Homepage: http://moreinfo.thebigboss.org/moreinfo/depiction.php?file=SBSettingsDpData
+Description: Move common toggles directly into springboard where they're always there!
+Author: BigBoss <bigboss@thebigboss.org>
+Depiction: http://moreinfo.thebigboss.org/moreinfo/depiction.php?file=SBSettingsDpData
+Dev: bigboss
+Name: SBSettings
+Sponsor: thebigboss.org <http://thebigboss.org>
+
+Package: sbsettingstoggles
+Version: 6.0-2
+Architecture: iphoneos-arm
+Maintainer: BigBoss <bigboss@thebigboss.org>
+Installed-Size: 822
+Depends: com.modmyi.serioussbsettingshd, com.sbsdefaulthdtheme, firmware (>= 3.2) | sbsettingsdata2
+Conflicts: sbsettingstoggles1, sbsettingsfastnotes, sbsettingsprocesses, sbslocationservices, sbsettingsdata, com.yllier.mdatatoggle
+Replaces: sbsettingstoggles1, sbsettingsfastnotes, sbsettingsprocesses, sbslocationservices, sbsettingsdata, com.yllier.mdatatoggle, sbsettings (<= 3.0.6b3)
+Filename: ./debs/sbsettingstoggles_6.0-2_iphoneos-arm.deb
+Size: 395712
+MD5sum: d3b836d17ca289055ff7606fe3f00366
+SHA1: a2791a0688016def6a6589e29bcbf02de3b78522
+SHA256: 236114fe80be1765a12676dc064a971d7874880eea8e76150be6ced094256cf3
+Section: SBSettings Addons
+Homepage: http://moreinfo.thebigboss.org/moreinfo/SBSettings.php
+Description: These are the built in toggles for the SBSettings app.
+Tag: role::developer purpose::library
+Author: BigBoss <bigboss@thebigboss.org>
+Depiction: http://moreinfo.thebigboss.org/moreinfo/depiction.php?file=sbsettingstoggles
+Dev: bigboss
+Name: sbsettingstoggles
+Sponsor: thebigboss.org <http://thebigboss.org>
 
