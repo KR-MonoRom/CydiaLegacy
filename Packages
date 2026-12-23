@@ -1,3 +1,19 @@
+Package: com.hk.zlxdike.GestureX
+Version: 1.0.4
+Architecture: iphoneos-arm
+Maintainer: null
+Depends: firmware (>= 12.0), mobilesubstrate, preferenceloader
+Filename: ./debs/GestureX.deb
+Size: 59020
+MD5sum: 2fbc1350d269f77a34304225aba9b313
+SHA1: 979a4f6c4a820afa7e21c94615330b92b2fe3b96
+SHA256: 858aed9089d2ea9c28a576f34c6d451528088fe47624657c0fc745f5ab8f3109
+Section: 嗨-系统
+Priority: optional
+Description: GestureX For iOS12。用过的最适合国人的仿X手势插件，适用于iOS12的非刘海设备。
+Author: zlxdike
+Name: GestureX 手势
+
 Package: com.monorom.radialring
 Version: 1.0.0
 Architecture: iphoneos-arm
