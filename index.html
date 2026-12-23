@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KR-MonoRom CydiaLegacy Repo</title>
+  <link rel="apple-touch-icon" href="CydiaIcon.png">
+  <link rel="icon" type="image/png" href="CydiaIcon.png">
   <style>
     * { box-sizing: border-box; }
     body {
@@ -36,11 +38,24 @@
       position: relative;
       z-index: 2;
     }
-    h2 {
+    .header-wrap {
       text-align: center;
+      margin: 6px 0 18px;
+    }
+    .repo-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 6px 20px rgba(0, 180, 255, 0.35);
+      margin-bottom: 8px;
+      background: rgba(18, 28, 44, 0.7);
+    }
+    h2 {
       color: #f0f7ff;
       letter-spacing: 1px;
-      margin: 8px 0 18px;
+      margin: 0;
+      font-size: 20px;
       text-shadow: 0 2px 14px rgba(100, 190, 255, 0.45);
     }
     .tapbar {
@@ -144,7 +159,11 @@
   <canvas id="rain-canvas"></canvas>
 
   <div class="box">
-    <h2>⚡ LEGACY CYDIA REPO</h2>
+    <div class="header-wrap">
+      <img class="repo-icon" src="CydiaIcon.png" alt="Repo Icon" onerror="this.style.display='none'">
+      <h2>⚡ LEGACY CYDIA REPO</h2>
+    </div>
+
     <div class="tapbar">
       <div id="tabA" class="tap on" onclick="setTab('A')">CYDIA REPO</div>
       <div id="tabB" class="tap" onclick="setTab('B')">.DEB FILES</div>
@@ -237,7 +256,7 @@
 
     function loadIpas() {
       var xhr = new XMLHttpRequest();
-      xhr.open('GET', 'https://api.github.com/repos/KR-MonoRom/CydiaLegacy/contents/ipa?t=' + new Date().getTime(), true);
+      xhr.open('GET', 'ipa.json?t=' + new Date().getTime(), true);
       xhr.onreadystatechange = function() {
         if (xhr.readyState === 4) {
           var box = document.getElementById('ipa-list');
@@ -247,7 +266,7 @@
               var html = '';
               for (var i = 0; i < items.length; i++) {
                 var item = items[i];
-                if (item.name && item.name.toLowerCase().slice(-4) === '.ipa') {
+                if (item.name) {
                   var mb = item.size ? (item.size / (1024 * 1024)).toFixed(2) + ' MB' : 'IPA Package';
                   html += '<div class="card">' +
                           '<a class="ipa-btn" href="ipa/' + encodeURIComponent(item.name) + '">Download .ipa</a>' +
@@ -259,12 +278,10 @@
               box.className = '';
               box.innerHTML = html || '<div class="empty">No .ipa files found in /ipa folder.</div>';
             } catch (e) {
-              box.innerHTML = 'Error reading /ipa folder list.';
+              box.innerHTML = 'Error reading ipa.json.';
             }
-          } else if (xhr.status === 404) {
-            box.innerHTML = 'No /ipa folder found yet. Add .ipa files to /ipa on GitHub.';
           } else {
-            box.innerHTML = 'HTTP ' + xhr.status + ': Could not load /ipa folder.';
+            box.innerHTML = 'ipa.json not found yet. Upload an .ipa to /ipa and run the GitHub Action.';
           }
         }
       };
@@ -325,7 +342,6 @@
       function wipeAt(px, py, radius) {
         wipeRings.push({ x: px, y: py, r: 8, maxR: radius, alpha: 0.35 });
 
-        // Clear mist droplets inside wipe radius
         for (var m = 0; m < mist.length; m++) {
           var dxm = mist[m].x - px;
           var dym = mist[m].y - py;
@@ -334,7 +350,6 @@
           }
         }
 
-        // Clear trails inside wipe radius
         for (var t = trails.length - 1; t >= 0; t--) {
           var dxt = trails[t].x - px;
           var dyt = trails[t].y - py;
@@ -343,7 +358,6 @@
           }
         }
 
-        // Clear or push active droplets inside wipe radius
         for (var i = 0; i < drops.length; i++) {
           var d = drops[i];
           var dx = d.x - px;
@@ -429,7 +443,6 @@
       function tick() {
         ctx.clearRect(0, 0, w, h);
 
-        // Soft wipe ripple feedback
         for (var rIdx = wipeRings.length - 1; rIdx >= 0; rIdx--) {
           var wr = wipeRings[rIdx];
           wr.r += (wr.maxR - wr.r) * 0.18;
@@ -445,7 +458,6 @@
           ctx.stroke();
         }
 
-        // Condensation mist (slowly fogs back after being wiped)
         for (var m = 0; m < mist.length; m++) {
           var pt = mist[m];
           if (pt.alpha < 0.14) pt.alpha = Math.min(0.14, pt.alpha + 0.0004);
@@ -457,7 +469,6 @@
           }
         }
 
-        // Fading micro-trails
         for (var t = trails.length - 1; t >= 0; t--) {
           var tr = trails[t];
           tr.alpha -= 0.008;
@@ -468,7 +479,6 @@
           drawDroplet(tr.x, tr.y, tr.r, 1.0, tr.alpha);
         }
 
-        // Update & draw active droplets
         for (var i = 0; i < drops.length; i++) {
           var d = drops[i];
 
