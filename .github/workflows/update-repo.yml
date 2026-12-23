@@ -1,11 +1,13 @@
-name: Update Cydia Repository
+name: Update Cydia Repository & IPA Index
 
 on:
   push:
     branches: [ main ]
     paths:
       - 'debs/**'
+      - 'ipa/**'
       - 'Release'
+      - 'CydiaIcon.png'
   workflow_dispatch:
 
 permissions:
@@ -23,16 +25,32 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y dpkg-dev bzip2 gzip
 
-      - name: Generate Packages files
+      - name: Generate Cydia Packages & ipa.json
         run: |
-          rm -f Packages Packages.gz Packages.bz2
+          mkdir -p debs ipa
+          rm -f Packages Packages.gz Packages.bz2 ipa.json
+
+          # 1. Build Cydia Packages index
           dpkg-scanpackages -m ./debs /dev/null > Packages
           gzip -9c Packages > Packages.gz
           bzip2 -9c Packages > Packages.bz2
 
-      - name: Commit and push updated index
+          # 2. Build static ipa.json index (no GitHub API rate limits, works on iOS 6-12)
+          python3 -c '
+          import json, os
+          items = []
+          if os.path.isdir("ipa"):
+              for fn in sorted(os.listdir("ipa")):
+                  if fn.lower().endswith(".ipa"):
+                      fp = os.path.join("ipa", fn)
+                      items.append({"name": fn, "size": os.path.getsize(fp)})
+          with open("ipa.json", "w", encoding="utf-8") as f:
+              json.dump(items, f, indent=2)
+          '
+
+      - name: Commit and push updated indexes
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
-          git add Packages Packages.gz Packages.bz2
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update Cydia repository packages" && git push)
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add Packages Packages.gz Packages.bz2 ipa.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update Cydia Packages and IPA index" && git push)
