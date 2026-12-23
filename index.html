@@ -5,37 +5,167 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KR-MonoRom CydiaLegacy Repo</title>
   <style>
-    body { margin: 0; padding: 16px; font-family: -apple-system, Helvetica, sans-serif; background: #09090d; color: #fff; }
-    .box { max-width: 460px; margin: 0 auto; }
-    h2 { text-align: center; color: #00f5d4; letter-spacing: 1px; margin-bottom: 14px; }
-    .tapbar { display: table; width: 100%; background: #14141f; border: 1px solid #2a2a40; border-radius: 10px; margin-bottom: 18px; overflow: hidden; }
-    .tap { display: table-cell; width: 50%; text-align: center; padding: 11px; font-weight: bold; font-size: 14px; color: #888; cursor: pointer; }
-    .tap.on { background: #1f1f33; color: #00f5d4; border-bottom: 2px solid #ff007f; }
-    .card { background: #12121a; border: 1px solid #00f5d4; border-radius: 12px; padding: 14px; margin-bottom: 12px; overflow: hidden; }
-    .dl-btn { float: right; background: #ff007f; color: #fff; text-decoration: none; padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: bold; }
-    .cydia-btn { display: block; text-align: center; background: #00f5d4; color: #000; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: bold; margin-top: 10px; }
-    .meta { font-size: 12px; color: #aaa; margin-top: 4px; word-break: break-all; }
-    .empty { text-align: center; color: #888; font-size: 13px; padding: 20px; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px;
+      min-height: 100vh;
+      font-family: -apple-system, Helvetica, Arial, sans-serif;
+      background-color: #070b12;
+      background-image:
+        radial-gradient(circle at 22% 28%, rgba(86, 178, 255, 0.26) 0%, transparent 20%),
+        radial-gradient(circle at 75% 38%, rgba(255, 179, 102, 0.22) 0%, transparent 22%),
+        radial-gradient(circle at 35% 70%, rgba(110, 215, 255, 0.20) 0%, transparent 24%),
+        radial-gradient(circle at 68% 80%, rgba(255, 130, 85, 0.18) 0%, transparent 25%),
+        linear-gradient(180deg, #060911 0%, #0f1826 55%, #070b12 100%);
+      color: #fff;
+      overflow-x: hidden;
+    }
+    #rain-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 99;
+    }
+    .box {
+      max-width: 460px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    h2 {
+      text-align: center;
+      color: #f0f7ff;
+      letter-spacing: 1px;
+      margin: 8px 0 18px;
+      text-shadow: 0 2px 14px rgba(100, 190, 255, 0.45);
+    }
+    .tapbar {
+      display: table;
+      width: 100%;
+      background: rgba(18, 28, 44, 0.62);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .tap {
+      display: table-cell;
+      width: 33.33%;
+      text-align: center;
+      padding: 12px 4px;
+      font-weight: bold;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.58);
+      cursor: pointer;
+    }
+    .tap.on {
+      background: rgba(255, 255, 255, 0.14);
+      color: #7cd4ff;
+      border-bottom: 2px solid #7cd4ff;
+    }
+    .card {
+      background: rgba(18, 28, 44, 0.56);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-top: 1px solid rgba(255, 255, 255, 0.36);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52);
+      overflow: hidden;
+    }
+    .cydia-btn {
+      display: block;
+      text-align: center;
+      background: linear-gradient(135deg, #4fc3f7, #0288d1);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: bold;
+      margin-top: 14px;
+      box-shadow: 0 4px 15px rgba(2, 136, 209, 0.42);
+    }
+    .copy-btn {
+      display: block;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.1);
+      color: #e3f2fd;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: bold;
+      margin-top: 9px;
+      font-size: 13px;
+    }
+    .dl-btn {
+      float: right;
+      background: linear-gradient(135deg, #29b6f6, #0277bd);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .ipa-btn {
+      float: right;
+      background: linear-gradient(135deg, #00e5a8, #009973);
+      color: #031f18;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .meta {
+      font-size: 12px;
+      color: rgba(225, 240, 255, 0.72);
+      margin-top: 5px;
+      word-break: break-all;
+    }
+    .empty {
+      text-align: center;
+      color: rgba(225, 240, 255, 0.65);
+      font-size: 13px;
+      padding: 20px;
+    }
   </style>
 </head>
 <body>
+  <canvas id="rain-canvas"></canvas>
+
   <div class="box">
     <h2>⚡ LEGACY CYDIA REPO</h2>
     <div class="tapbar">
       <div id="tabA" class="tap on" onclick="setTab('A')">CYDIA REPO</div>
       <div id="tabB" class="tap" onclick="setTab('B')">.DEB FILES</div>
+      <div id="tabC" class="tap" onclick="setTab('C')">.IPA FILES</div>
     </div>
 
     <div id="secA">
       <div class="card">
-        <div><strong>KR-MonoRom iOS 6–12 Source</strong></div>
-        <div class="meta">https://kr-monorom.github.io/CydiaLegacy/</div>
-        <a class="cydia-btn" href="cydia://url/https://saurik.com">+ Add Repo to Cydia</a>
+        <div style="font-size:17px;"><strong>KR-MonoRom iOS 6–12 Source</strong></div>
+        <div class="meta">http://kr-monorom.github.io/CydiaLegacy/</div>
+        <a class="cydia-btn" href="cydia://url/https://cydia.saurik.com/api/share#?source=http://kr-monorom.github.io/CydiaLegacy/">+ Add Repo to Cydia</a>
+        <a class="copy-btn" href="javascript:void(0)" onclick="copyRepo()">Copy Repo URL</a>
       </div>
     </div>
 
     <div id="secB" style="display:none;">
       <div id="deb-list" class="empty">Loading packages...</div>
+    </div>
+
+    <div id="secC" style="display:none;">
+      <div id="ipa-list" class="empty">Loading .ipa files...</div>
     </div>
   </div>
 
@@ -43,8 +173,21 @@
     function setTab(t) {
       document.getElementById('secA').style.display = (t === 'A') ? 'block' : 'none';
       document.getElementById('secB').style.display = (t === 'B') ? 'block' : 'none';
+      document.getElementById('secC').style.display = (t === 'C') ? 'block' : 'none';
       document.getElementById('tabA').className = (t === 'A') ? 'tap on' : 'tap';
       document.getElementById('tabB').className = (t === 'B') ? 'tap on' : 'tap';
+      document.getElementById('tabC').className = (t === 'C') ? 'tap on' : 'tap';
+    }
+
+    function copyRepo() {
+      var url = "http://kr-monorom.github.io/CydiaLegacy/";
+      var el = document.createElement("textarea");
+      el.value = url;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand("copy");
+      document.body.removeChild(el);
+      alert("Copied: " + url);
     }
 
     function loadDebs() {
@@ -53,19 +196,24 @@
       xhr.onreadystatechange = function() {
         if (xhr.readyState === 4) {
           var box = document.getElementById('deb-list');
-          if (xhr.status === 200 && xhr.responseText.trim() !== '') {
-            var blocks = xhr.responseText.trim().split(/\r?\n\s*\r?\n/);
+          if (xhr.status === 200) {
+            var raw = xhr.responseText.replace(/^\s+|\s+$/g, '');
+            if (raw === '') {
+              box.innerHTML = 'Packages file is empty. Upload a .deb to /debs and run the GitHub Action.';
+              return;
+            }
+            var blocks = raw.split(/\r?\n\s*\r?\n/);
             var html = '';
             for (var i = 0; i < blocks.length; i++) {
               var name = '', pkg = '', ver = '', file = '', arch = '';
               var lines = blocks[i].split(/\r?\n/);
               for (var j = 0; j < lines.length; j++) {
                 var line = lines[j];
-                if (line.indexOf('Name:') === 0) name = line.substring(5).trim();
-                else if (line.indexOf('Package:') === 0) pkg = line.substring(8).trim();
-                else if (line.indexOf('Version:') === 0) ver = line.substring(8).trim();
-                else if (line.indexOf('Filename:') === 0) file = line.substring(9).trim();
-                else if (line.indexOf('Architecture:') === 0) arch = line.substring(13).trim();
+                if (line.indexOf('Name:') === 0) name = line.substring(5).replace(/^\s+|\s+$/g, '');
+                else if (line.indexOf('Package:') === 0) pkg = line.substring(8).replace(/^\s+|\s+$/g, '');
+                else if (line.indexOf('Version:') === 0) ver = line.substring(8).replace(/^\s+|\s+$/g, '');
+                else if (line.indexOf('Filename:') === 0) file = line.substring(9).replace(/^\s+|\s+$/g, '');
+                else if (line.indexOf('Architecture:') === 0) arch = line.substring(13).replace(/^\s+|\s+$/g, '');
               }
               if (file !== '') {
                 var cleanFile = file.replace(/^\.\//, '');
@@ -78,9 +226,45 @@
               }
             }
             box.className = '';
-            box.innerHTML = html || '<div class="empty">No .deb files found in Packages.</div>';
+            box.innerHTML = html || '<div class="empty">No .deb entries found in Packages.</div>';
           } else {
-            box.innerHTML = 'Could not load Packages file.';
+            box.innerHTML = 'HTTP ' + xhr.status + ': Could not load Packages.';
+          }
+        }
+      };
+      xhr.send();
+    }
+
+    function loadIpas() {
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', 'https://api.github.com/repos/KR-MonoRom/CydiaLegacy/contents/ipa?t=' + new Date().getTime(), true);
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+          var box = document.getElementById('ipa-list');
+          if (xhr.status === 200) {
+            try {
+              var items = JSON.parse(xhr.responseText);
+              var html = '';
+              for (var i = 0; i < items.length; i++) {
+                var item = items[i];
+                if (item.name && item.name.toLowerCase().slice(-4) === '.ipa') {
+                  var mb = item.size ? (item.size / (1024 * 1024)).toFixed(2) + ' MB' : 'IPA Package';
+                  html += '<div class="card">' +
+                          '<a class="ipa-btn" href="ipa/' + encodeURIComponent(item.name) + '">Download .ipa</a>' +
+                          '<div><strong>' + item.name.replace(/\.ipa$/i, '') + '</strong></div>' +
+                          '<div class="meta">' + item.name + ' • ' + mb + '</div>' +
+                          '</div>';
+                }
+              }
+              box.className = '';
+              box.innerHTML = html || '<div class="empty">No .ipa files found in /ipa folder.</div>';
+            } catch (e) {
+              box.innerHTML = 'Error reading /ipa folder list.';
+            }
+          } else if (xhr.status === 404) {
+            box.innerHTML = 'No /ipa folder found yet. Add .ipa files to /ipa on GitHub.';
+          } else {
+            box.innerHTML = 'HTTP ' + xhr.status + ': Could not load /ipa folder.';
           }
         }
       };
@@ -88,6 +272,255 @@
     }
 
     loadDebs();
+    loadIpas();
+
+    // 3D Glass Raindrop Overlay + Tap/Swipe-to-Wipe Touch Effect (auto-skips iOS < 11)
+    (function() {
+      var ua = navigator.userAgent || '';
+      var iosMatch = ua.match(/OS (\d+)_/);
+      if (iosMatch && parseInt(iosMatch[1], 10) < 11) return;
+      if (!window.requestAnimationFrame) return;
+
+      var canvas = document.getElementById('rain-canvas');
+      var ctx = canvas.getContext('2d');
+      var w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var drops = [], trails = [], mist = [], wipeRings = [];
+
+      function resize() {
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initMist();
+      }
+
+      function initMist() {
+        mist = [];
+        var count = Math.floor((w * h) / 9000);
+        for (var i = 0; i < count; i++) {
+          mist.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 0.7 + Math.random() * 1.4,
+            alpha: 0.14
+          });
+        }
+      }
+
+      function spawnDrop(randomY) {
+        var r = 2.2 + Math.random() * 4.2;
+        return {
+          x: Math.random() * w,
+          y: randomY ? Math.random() * h : -15,
+          r: r,
+          vy: 0,
+          slipTimer: Math.random() * 120,
+          sliding: false,
+          wobble: Math.random() * Math.PI * 2,
+          trailTick: 0
+        };
+      }
+
+      function wipeAt(px, py, radius) {
+        wipeRings.push({ x: px, y: py, r: 8, maxR: radius, alpha: 0.35 });
+
+        // Clear mist droplets inside wipe radius
+        for (var m = 0; m < mist.length; m++) {
+          var dxm = mist[m].x - px;
+          var dym = mist[m].y - py;
+          if (dxm * dxm + dym * dym < radius * radius) {
+            mist[m].alpha = 0;
+          }
+        }
+
+        // Clear trails inside wipe radius
+        for (var t = trails.length - 1; t >= 0; t--) {
+          var dxt = trails[t].x - px;
+          var dyt = trails[t].y - py;
+          if (dxt * dxt + dyt * dyt < radius * radius) {
+            trails.splice(t, 1);
+          }
+        }
+
+        // Clear or push active droplets inside wipe radius
+        for (var i = 0; i < drops.length; i++) {
+          var d = drops[i];
+          var dx = d.x - px;
+          var dy = d.y - py;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < radius) {
+            drops[i] = spawnDrop(false);
+          } else if (dist < radius * 1.35) {
+            var angle = Math.atan2(dy, dx);
+            d.x += Math.cos(angle) * 6;
+            d.y += Math.sin(angle) * 6;
+            d.sliding = true;
+            d.vy += 1.2;
+          }
+        }
+      }
+
+      window.addEventListener('touchstart', function(e) {
+        for (var i = 0; i < e.touches.length; i++) {
+          wipeAt(e.touches[i].clientX, e.touches[i].clientY, 58);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', function(e) {
+        for (var i = 0; i < e.touches.length; i++) {
+          wipeAt(e.touches[i].clientX, e.touches[i].clientY, 46);
+        }
+      }, { passive: true });
+
+      window.addEventListener('mousedown', function(e) {
+        wipeAt(e.clientX, e.clientY, 58);
+      });
+
+      var isMouseDown = false;
+      window.addEventListener('mousedown', function() { isMouseDown = true; });
+      window.addEventListener('mouseup', function() { isMouseDown = false; });
+      window.addEventListener('mousemove', function(e) {
+        if (isMouseDown) wipeAt(e.clientX, e.clientY, 46);
+      });
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      var maxDrops = Math.min(48, Math.floor((w * h) / 14000) + 18);
+      for (var i = 0; i < maxDrops; i++) drops.push(spawnDrop(true));
+
+      function drawDroplet(x, y, r, stretch, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(1, stretch);
+        ctx.globalAlpha = alpha;
+
+        ctx.beginPath();
+        ctx.arc(1.2, 2.0, r * 1.04, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0, 4, 12, 0.42)';
+        ctx.fill();
+
+        var bodyGrad = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.1, 0, 0, r);
+        bodyGrad.addColorStop(0, 'rgba(210, 238, 255, 0.08)');
+        bodyGrad.addColorStop(0.72, 'rgba(130, 195, 255, 0.12)');
+        bodyGrad.addColorStop(1, 'rgba(220, 245, 255, 0.36)');
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fillStyle = bodyGrad;
+        ctx.fill();
+
+        var caustic = ctx.createRadialGradient(0, r * 0.55, 0.2, 0, r * 0.55, r * 0.65);
+        caustic.addColorStop(0, 'rgba(155, 225, 255, 0.55)');
+        caustic.addColorStop(1, 'rgba(155, 225, 255, 0)');
+        ctx.beginPath();
+        ctx.arc(0, r * 0.45, r * 0.58, 0, Math.PI * 2);
+        ctx.fillStyle = caustic;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(-r * 0.34, -r * 0.34, Math.max(0.8, r * 0.24), 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+
+        // Soft wipe ripple feedback
+        for (var rIdx = wipeRings.length - 1; rIdx >= 0; rIdx--) {
+          var wr = wipeRings[rIdx];
+          wr.r += (wr.maxR - wr.r) * 0.18;
+          wr.alpha -= 0.022;
+          if (wr.alpha <= 0) {
+            wipeRings.splice(rIdx, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(wr.x, wr.y, wr.r, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(160, 225, 255, ' + wr.alpha.toFixed(3) + ')';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+
+        // Condensation mist (slowly fogs back after being wiped)
+        for (var m = 0; m < mist.length; m++) {
+          var pt = mist[m];
+          if (pt.alpha < 0.14) pt.alpha = Math.min(0.14, pt.alpha + 0.0004);
+          if (pt.alpha > 0.005) {
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(205, 235, 255, ' + pt.alpha.toFixed(3) + ')';
+            ctx.fill();
+          }
+        }
+
+        // Fading micro-trails
+        for (var t = trails.length - 1; t >= 0; t--) {
+          var tr = trails[t];
+          tr.alpha -= 0.008;
+          if (tr.alpha <= 0) {
+            trails.splice(t, 1);
+            continue;
+          }
+          drawDroplet(tr.x, tr.y, tr.r, 1.0, tr.alpha);
+        }
+
+        // Update & draw active droplets
+        for (var i = 0; i < drops.length; i++) {
+          var d = drops[i];
+
+          d.slipTimer--;
+          if (d.slipTimer <= 0) {
+            d.sliding = !d.sliding;
+            d.slipTimer = d.sliding ? (25 + Math.random() * 55) : (40 + Math.random() * 110);
+          }
+
+          if (d.sliding || d.r > 5.0) {
+            var targetVy = (d.r * 0.32) + 0.4;
+            d.vy += (targetVy - d.vy) * 0.08;
+            d.wobble += 0.14;
+            d.x += Math.sin(d.wobble) * 0.18;
+            d.y += d.vy;
+
+            d.trailTick++;
+            if (d.trailTick % 6 === 0 && d.r > 2.6) {
+              trails.push({ x: d.x, y: d.y - d.r * 0.8, r: d.r * 0.32, alpha: 0.45 });
+              d.r = Math.max(2.0, d.r - 0.015);
+            }
+          } else {
+            d.vy *= 0.82;
+            d.y += d.vy;
+          }
+
+          for (var j = i + 1; j < drops.length; j++) {
+            var d2 = drops[j];
+            var dx = d.x - d2.x;
+            var dy = d.y - d2.y;
+            var dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < (d.r + d2.r) * 0.85) {
+              d.r = Math.min(7.5, Math.sqrt(d.r * d.r + d2.r * d2.r));
+              d.sliding = true;
+              d.slipTimer = 60;
+              drops[j] = spawnDrop(false);
+            }
+          }
+
+          if (d.y - d.r > h + 15) {
+            drops[i] = spawnDrop(false);
+          }
+
+          var stretch = 1 + Math.min(0.45, d.vy * 0.16);
+          drawDroplet(d.x, d.y, d.r, stretch, 0.92);
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      tick();
+    })();
   </script>
 </body>
 </html>
