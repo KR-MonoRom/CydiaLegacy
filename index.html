@@ -28,6 +28,7 @@ h3{margin:18px 10px 8px;font-size:15px;color:#c9d2f5}
 .tapbar{position:fixed;left:0;right:0;bottom:0;display:table;table-layout:fixed;width:100%;background:#0a0d1c;border-top:1px solid #333d68;padding-bottom:env(safe-area-inset-bottom,0px)}
 .tap{display:table-cell;text-align:center;line-height:52px;font-size:13px;font-weight:bold;color:#8089ad;cursor:pointer}
 .tap.on{color:#fff;background:#2b355a}
+  .ny{margin-top:36px;text-align:center;font-weight:bold;font-size:96px;line-height:1;color:#fff;text-shadow:0 0 18px #b98cff,0 2px 6px #000}
   </style>
 </head>
 <body>
@@ -42,6 +43,7 @@ h3{margin:18px 10px 8px;font-size:15px;color:#c9d2f5}
       </div></div>
       <a class="cydia-btn" href="cydia://url/https://cydia.saurik.com/api/share#?source=http://kr-monorom.github.io/CydiaLegacy/">Add to Cydia</a>
       <a class="copy-btn" href="javascript:void(0)" onclick="copyRepo()">Copy repo URL</a>
+      <div class="ny">2027</div>
     </div>
 
     <div id="secB" style="display:none;">
@@ -163,6 +165,33 @@ h3{margin:18px 10px 8px;font-size:15px;color:#c9d2f5}
 
     loadDebs();
     loadIpas();
+  </script>
+  <script>
+  (function(){
+    var sky=document.querySelector('.sky'),c=document.createElement('canvas'),g=c.getContext('2d'),W,H,t=0,P=[],S=[],M=[],T=Math.PI*2,R=Math.random,HUE=['#ffd45e','#ff5e8a','#6ee7ff','#b98cff','#7dff9b'];
+    sky.style.backgroundImage='none'; c.style.cssText='width:100%;height:100%;display:block'; sky.appendChild(c);
+    function size(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;S=[];for(var i=0;i<70;i++)S.push({x:R()*W,y:R()*H,r:R()*1.4+.4,a:R()*T});draw()}
+    function dot(x,y,r,col,al){g.globalAlpha=al;g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,T);g.fill();g.globalAlpha=1}
+    function burst(x,y){var col=HUE[R()*5|0],k,a,v;for(k=0;k<44;k++){a=k/44*T;v=k%2?2.6:1.5;P.push({x:x,y:y,dx:Math.cos(a)*v,dy:Math.sin(a)*v,l:60,c:col})}}
+    function city(){var x=0,n=0,h,y,k;while(x<W){h=60+(n*53%90);g.fillStyle='#05060f';g.fillRect(x,H-h,34,h);for(y=H-h+10;y<H-60;y+=14)for(k=6;k<30;k+=10)if((n+y+k)%3===0){g.fillStyle='#ffc966';g.fillRect(x+k,y,4,6)}x+=36;n++}}
+    function draw(){
+      var l=g.createLinearGradient(0,0,0,H);l.addColorStop(0,'#071027');l.addColorStop(1,'#3b2a66');g.fillStyle=l;g.fillRect(0,0,W,H);
+      S.forEach(function(s){dot(s.x,s.y,s.r,'#fff',.35+.3*Math.sin(t/20+s.a))});
+      if(t%55===1)burst(W*(.2+R()*.6),H*(.3+R()*.25));
+      P=P.filter(function(p){p.x+=p.dx;p.y+=p.dy;p.dy+=.025;p.dx*=.98;p.l--;if(p.l>0)dot(p.x,p.y,1.8,p.c,p.l/60);return p.l>0});
+      if(t%24===1)M.push({x:W*(.25+R()*.9),y:R()*H*.35,v:7+R()*4,l:45});
+      M=M.filter(function(m){
+        m.x-=m.v;m.y+=m.v*.55;m.l--;
+        var q=g.createLinearGradient(m.x,m.y,m.x+m.v*9,m.y-m.v*4.95);
+        q.addColorStop(0,'rgba(255,255,255,'+m.l/45+')');q.addColorStop(1,'rgba(255,255,255,0)');
+        g.strokeStyle=q;g.lineWidth=2;g.beginPath();g.moveTo(m.x,m.y);g.lineTo(m.x+m.v*9,m.y-m.v*4.95);g.stroke();
+        return m.l>0;
+      });
+      city();
+    }
+    window.addEventListener('resize',size); size();
+    setInterval(function(){if(!document.hidden){t++;draw()}},33);
+  })();
   </script>
 </body>
 </html>
